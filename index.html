@@ -173,7 +173,7 @@ document.addEventListener('click',e=>{
  if(a==='dropopen'){hidePans();$('dropNote').value='';$('dropPan').hidden=false;$('dropNote').focus()}
  if(a==='yes'||a==='no'||a==='unsure')save(a,'',($('testNote')?.value||'').trim());
 });
-$('fixSave').onclick=()=>{const t=$('fixText').value.trim();if(!t||t===plain(cur.sv)){$('toast').textContent='Ändra meningen först, eller tryck Låter bra.';return}save('fix',t,$('fixNote').value.trim())};
+$('fixSave').onclick=()=>{const t=$('fixText').value.trim(),n=$('fixNote').value.trim();if(t&&t===plain(cur.sv)&&n){save('ok','',n);return}if(!t||t===plain(cur.sv)){$('toast').textContent='Ändra meningen först, eller tryck Låter bra.';return}save('fix',t,n)};
 $('fixCancel').onclick=()=>$('fixPan').hidden=true;
 $('dropSave').onclick=()=>save('drop','',$('dropNote').value.trim());
 $('dropCancel').onclick=()=>$('dropPan').hidden=true;
